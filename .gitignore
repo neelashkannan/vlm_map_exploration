@@ -1,0 +1,24 @@
+# Build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Debug images
+/tmp/vlm_exploration/
+
+# OS
+.DS_Store
+Thumbs.db

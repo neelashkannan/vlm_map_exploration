@@ -1,0 +1,41 @@
+vlm_exploration:
+  ros__parameters:
+    use_sim_time: true
+
+    # ── VLM API Configuration ──
+    # Supports any OpenAI-compatible API (Moonshot AI Kimi, OpenAI GPT-4o, etc.)
+    api_base_url: "https://api.moonshot.ai/v1"
+    model_name: "kimi-k2.5"
+    api_key_env_var: "MOONSHOT_API_KEY"   # name of env var holding the API key
+    api_key: ""                            # leave empty — set via env var instead
+    max_tokens: 512
+
+    # ── Timing ──
+    vlm_query_interval: 2.0        # min seconds between API calls (30 RPM budget)
+    navigation_timeout: 90.0       # seconds before giving up on a single goal
+    step_period: 1.0               # main loop period
+    startup_delay: 30.0            # wait for SLAM & Nav2 to initialize
+
+    # ── Map rendering ──
+    image_scale: 4                 # pixels per occupancy-grid cell
+    save_debug_images: true
+    debug_image_dir: "/tmp/vlm_exploration"
+
+    # ── Exploration limits ──
+    completion_threshold: 95.0     # stop when map is this % known
+    min_known_area: 20.0           # m² — require this much area before declaring complete
+    max_exploration_time: 900.0    # hard time limit (seconds)
+    max_queries: 100               # max VLM API calls per run
+    goal_tolerance_xy: 0.35
+    min_goal_distance: 1.5
+    max_goal_distance: 12.0
+
+    # ── Goal bounds (adjust for your environment) ──
+    goal_bounds_min_x: -6.8
+    goal_bounds_max_x:  6.8
+    goal_bounds_min_y: -4.2
+    goal_bounds_max_y:  6.2
+
+    # ── TF frames ──
+    map_frame: "map"
+    robot_base_frame: "base_footprint"
